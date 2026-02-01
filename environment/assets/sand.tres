@@ -1,0 +1,10 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://bqgynfjar5cd2"]
+
+[ext_resource type="Texture2D" uid="uid://bcyaojxisxcrw" path="res://environment/assets/desert_sand_big_d.jpg" id="1_jmm70"]
+
+[resource]
+albedo_texture = ExtResource("1_jmm70")
+uv1_scale = Vector3(0.08, 0.08, 0.08)
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 2

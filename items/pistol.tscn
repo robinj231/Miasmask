@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://dxwn1pfyi5vn0"]
+
+[ext_resource type="PackedScene" uid="uid://cjfog27ha1u0c" path="res://items/assets/012926Pistol.glb" id="1_lalob"]
+
+[node name="Pistol" unique_id=392535851 instance=ExtResource("1_lalob")]

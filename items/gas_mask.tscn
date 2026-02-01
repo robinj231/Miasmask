@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://kholk8ivdpei"]
+
+[ext_resource type="PackedScene" uid="uid://dg7gjbdadyu17" path="res://items/assets/Gas Mask.glb" id="1_7guok"]
+
+[node name="Gas Mask" unique_id=422051611 instance=ExtResource("1_7guok")]

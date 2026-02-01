@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://581x8p1evyk5"]
+
+[ext_resource type="PackedScene" uid="uid://gsby4qnvlexi" path="res://environment/assets/Florescent Light.glb" id="1_lavta"]
+
+[node name="Florescent Light" unique_id=1896718784 instance=ExtResource("1_lavta")]
+transform = Transform3D(0.5167953, 0, 0, 0, 0.5167953, 0, 0, 0, 0.5167953, 0, 0, 0)
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." index="3" unique_id=860962197]

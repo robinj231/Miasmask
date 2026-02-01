@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://5c8bfo48o0ju"]
+
+[ext_resource type="Texture2D" uid="uid://u3i1d43o551f" path="res://environment/assets/HPMachine_machineTextures.jpg" id="1_jo5rs"]
+
+[resource]
+diffuse_mode = 1
+albedo_texture = ExtResource("1_jo5rs")
+texture_filter = 0

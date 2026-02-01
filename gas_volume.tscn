@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://dyf4raonf2dbi"]
+
+[sub_resource type="FogMaterial" id="FogMaterial_dwbse"]
+albedo = Color(0, 1, 0.06666667, 1)
+emission = Color(0, 1, 0, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pkg7o"]
+size = Vector3(6.7303314, 1, 13.770508)
+
+[node name="GasVolume" type="FogVolume" unique_id=2010698667]
+size = Vector3(5.758789, 2, 4.871582)
+material = SubResource("FogMaterial_dwbse")
+
+[node name="GasHitbox" type="Area3D" parent="." unique_id=1940349160]
+collision_layer = 17
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="GasHitbox" unique_id=589033362]
+shape = SubResource("BoxShape3D_pkg7o")

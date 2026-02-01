@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://c5cxv1qra1pna"]
+
+[ext_resource type="PackedScene" uid="uid://beedj3k43o11w" path="res://environment/assets/O2Machine.glb" id="1_6j6ed"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_diflj"]
+radius = 2.0
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_6j6ed"]
+
+[node name="O2Machine" unique_id=725267000 instance=ExtResource("1_6j6ed")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
+
+[node name="O2Machine" type="Area3D" parent="." index="1" unique_id=1580474942]
+collision_layer = 16
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="O2Machine" index="0" unique_id=523992351]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 1)
+shape = SubResource("SphereShape3D_diflj")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." index="2" unique_id=1519460819]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" index="0" unique_id=1196277707]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 1, 0)
+shape = SubResource("BoxShape3D_6j6ed")

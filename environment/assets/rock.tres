@@ -1,0 +1,10 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://57jp7dnh4c37"]
+
+[ext_resource type="Texture2D" uid="uid://dqlwwfm0sq0of" path="res://environment/assets/jungle_stone_d.jpg" id="1_ck2uj"]
+
+[resource]
+albedo_texture = ExtResource("1_ck2uj")
+uv1_scale = Vector3(0.08, 0.08, 0.08)
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 2

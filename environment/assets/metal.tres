@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://bw0diuyfyvort"]
+
+[ext_resource type="Texture2D" uid="uid://c1if26l6bhsym" path="res://environment/assets/Florescent Light_05univ_esterno.png" id="1_wd6j0"]
+
+[resource]
+diffuse_mode = 1
+albedo_texture = ExtResource("1_wd6j0")
+texture_filter = 0

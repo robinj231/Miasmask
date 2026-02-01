@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://blkscej5xh36i"]
+
+[ext_resource type="PackedScene" uid="uid://c48y1dgfgdotk" path="res://environment/assets/HPMachine.glb" id="1_u071g"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_kvuaf"]
+radius = 2.0
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_u071g"]
+
+[node name="HPMachine" unique_id=1478577757 instance=ExtResource("1_u071g")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
+
+[node name="HPMachine" type="Area3D" parent="." index="1" unique_id=87301900]
+collision_layer = 16
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HPMachine" index="0" unique_id=601635202]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 1)
+shape = SubResource("SphereShape3D_kvuaf")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." index="2" unique_id=160685304]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" index="0" unique_id=1793560194]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 1, 0)
+shape = SubResource("BoxShape3D_u071g")

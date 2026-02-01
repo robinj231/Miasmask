@@ -1,0 +1,785 @@
+[gd_scene format=3 uid="uid://du4opbdaghpqc"]
+
+[ext_resource type="Script" uid="uid://dekop34pgi4ng" path="res://characters/player/player.gd" id="1_xxgcw"]
+[ext_resource type="AudioStream" uid="uid://dmutxc2w1kijc" path="res://sfx/hard-footstep1.wav" id="2_ixbpm"]
+[ext_resource type="AudioStream" uid="uid://cmc0vm35qvrw6" path="res://sfx/hard-footstep2.wav" id="3_c6leb"]
+[ext_resource type="Texture2D" uid="uid://bn7jphwjit10q" path="res://items/assets/Muzzle_flash_VFX_4.png" id="3_dirf7"]
+[ext_resource type="AudioStream" uid="uid://dip3yhjy6miag" path="res://sfx/single-pistol-gunshot-42-40781.mp3" id="3_idpv6"]
+[ext_resource type="AudioStream" uid="uid://yvqe8nru3qgx" path="res://sfx/hard-footstep3.wav" id="4_dirf7"]
+[ext_resource type="PackedScene" uid="uid://dxwn1pfyi5vn0" path="res://items/pistol.tscn" id="5_ixbpm"]
+[ext_resource type="PackedScene" uid="uid://kholk8ivdpei" path="res://items/gas_mask.tscn" id="5_on558"]
+[ext_resource type="Script" uid="uid://lic5dwqsi0lr" path="res://characters/player/hurtbox.gd" id="8_idpv6"]
+[ext_resource type="AudioStream" uid="uid://gh608n0l0x8r" path="res://sfx/wounded.wav" id="9_3t07l"]
+[ext_resource type="AudioStream" uid="uid://cnjdf163idyrq" path="res://sfx/Audio Track.wav" id="10_on558"]
+[ext_resource type="AudioStream" uid="uid://wuo0u2xo4hys" path="res://sfx/Audio Track-2.wav" id="11_gqopd"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_xxgcw"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_exd8k"]
+
+[sub_resource type="Animation" id="Animation_ixbpm"]
+resource_name = "PistolShoot"
+length = 0.75
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Pistol:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.75),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0.4254837, 1.2013645, -0.60068226), Vector3(0.4254837, 1.2013645, -0.52953124), Vector3(0.4254837, 1.2013645, -0.60068226)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = false
+tracks/1/path = NodePath("Pistol:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.75),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0, -3.1415925, 0), Vector3(-0.15819663, -3.1415925, -2.6803592e-08), Vector3(0, -3.1415925, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Pistol/OmniLight3D:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Pistol/OmniLight3D:light_energy")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [4.5, 0.0]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("MuzzleFlash:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.05),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Pistol/AudioStreamPlayer3D:playing")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_c6leb"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Pistol:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.4254837, 1.2013645, -0.60068226)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Pistol:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, -3.1415925, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Pistol/OmniLight3D:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Pistol/OmniLight3D:light_energy")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [4.5]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("MuzzleFlash:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Pistol/AudioStreamPlayer3D:playing")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_dirf7"]
+_data = {
+&"PistolShoot": SubResource("Animation_ixbpm"),
+&"RESET": SubResource("Animation_c6leb")
+}
+
+[sub_resource type="QuadMesh" id="QuadMesh_idpv6"]
+size = Vector2(4, 4)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rpf03"]
+transparency = 1
+blend_mode = 1
+albedo_texture = ExtResource("3_dirf7")
+emission_enabled = true
+
+[sub_resource type="Animation" id="Animation_icpky"]
+resource_name = "GaskMaskEquip"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Gas Mask:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0.79712677, 0), Vector3(0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Gas Mask:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5666667, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0.8812187, -0.45768946), Vector3(-0.098928854, 1.327182, -0.45768946), Vector3(0, 1.273493, -0.45768946)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../..:mask_on")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+
+[sub_resource type="Animation" id="Animation_58jvb"]
+resource_name = "GaskMaskOff"
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Gas Mask:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0.8812187, -0.45768946)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Gas Mask:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0.79712677, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../..:mask_on")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_on558"]
+resource_name = "GaskMaskOn"
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Gas Mask:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 1.273493, -0.45768946)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Gas Mask:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../..:mask_on")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_8l73k"]
+resource_name = "GaskMaskUnequip"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Gas Mask:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 0.79712677, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Gas Mask:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.4, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 1.273493, -0.45768946), Vector3(-0.098928854, 1.327182, -0.45768946), Vector3(0, 0.8812187, -0.45768946)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../..:mask_on")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_gqopd"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Gas Mask:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 1.273493, -0.45768946)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Gas Mask:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0.79712677, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../..:mask_on")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_icpky"]
+_data = {
+&"GaskMaskEquip": SubResource("Animation_icpky"),
+&"GaskMaskOff": SubResource("Animation_58jvb"),
+&"GaskMaskOn": SubResource("Animation_on558"),
+&"GaskMaskUnequip": SubResource("Animation_8l73k"),
+&"RESET": SubResource("Animation_gqopd")
+}
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_on558"]
+animation = &"GaskMaskEquip"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_gqopd"]
+animation = &"GaskMaskOff"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_icpky"]
+animation = &"GaskMaskOn"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_58jvb"]
+animation = &"GaskMaskUnequip"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_8l73k"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_aqrcq"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_d2agh"]
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_fpo3a"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_kyfeq"]
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_5mkjs"]
+states/GaskMaskEquip/node = SubResource("AnimationNodeAnimation_on558")
+states/GaskMaskEquip/position = Vector2(337, 49)
+states/GaskMaskOff/node = SubResource("AnimationNodeAnimation_gqopd")
+states/GaskMaskOff/position = Vector2(320, 197)
+states/GaskMaskOn/node = SubResource("AnimationNodeAnimation_icpky")
+states/GaskMaskOn/position = Vector2(636, 275)
+states/GaskMaskUnequip/node = SubResource("AnimationNodeAnimation_58jvb")
+states/GaskMaskUnequip/position = Vector2(663, 49)
+states/Start/position = Vector2(164, 76)
+transitions = ["Start", "GaskMaskOff", SubResource("AnimationNodeStateMachineTransition_8l73k"), "GaskMaskOff", "GaskMaskEquip", SubResource("AnimationNodeStateMachineTransition_aqrcq"), "GaskMaskEquip", "GaskMaskOn", SubResource("AnimationNodeStateMachineTransition_d2agh"), "GaskMaskOn", "GaskMaskUnequip", SubResource("AnimationNodeStateMachineTransition_fpo3a"), "GaskMaskUnequip", "GaskMaskOff", SubResource("AnimationNodeStateMachineTransition_kyfeq")]
+
+[sub_resource type="Animation" id="Animation_3t07l"]
+resource_name = "Dead"
+length = 2.6666667
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Camera3D:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 1.5, 0), Vector3(1.7773496, 0.34118992, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Camera3D:rotation")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 0, -0.9774367)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("DamageVoice:playing")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Control/ColorRect:color")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(1.0666667, 1.9333333),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 0), Color(0, 0, 0, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_508ok"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Camera3D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 1.5, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Footstep:playing")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("DamageVoice:playing")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".:damaged")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Camera3D:rotation")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Control/ColorRect:color")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0, 0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_idpv6"]
+resource_name = "damaged"
+length = 1.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Camera3D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.13333334, 0.26666668, 0.40000004, 0.53333336, 0.6666667, 0.8, 1.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 1.5, 0), Vector3(0.1, 1.5, 0), Vector3(-0.1, 1.5, 0), Vector3(0.1, 1.5, 0), Vector3(-0.1, 1.5, 0), Vector3(0.1, 1.5, 0), Vector3(-0.1, 1.5, 0), Vector3(0, 1.5, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("DamageVoice:playing")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:damaged")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+
+[sub_resource type="Animation" id="Animation_xxgcw"]
+resource_name = "head_bob"
+length = 0.8
+loop_mode = 1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Camera3D:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.4, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 1.5, 0), Vector3(0, 1.3, 0), Vector3(0, 1.5, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Footstep:playing")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.2),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_exd8k"]
+resource_name = "head_rest"
+length = 0.001
+step = 1.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Camera3D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 1.5, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_exd8k"]
+_data = {
+&"Dead": SubResource("Animation_3t07l"),
+&"RESET": SubResource("Animation_508ok"),
+&"damaged": SubResource("Animation_idpv6"),
+&"head_bob": SubResource("Animation_xxgcw"),
+&"head_rest": SubResource("Animation_exd8k")
+}
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_rpf03"]
+streams_count = 3
+stream_0/stream = ExtResource("2_ixbpm")
+stream_1/stream = ExtResource("3_c6leb")
+stream_2/stream = ExtResource("4_dirf7")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_icpky"]
+streams_count = 3
+stream_0/stream = ExtResource("9_3t07l")
+stream_1/stream = ExtResource("10_on558")
+stream_2/stream = ExtResource("11_gqopd")
+
+[node name="Player" type="CharacterBody3D" unique_id=1197750855]
+collision_layer = 3
+script = ExtResource("1_xxgcw")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=909545251]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_xxgcw")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=654912549]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+visible = false
+mesh = SubResource("CapsuleMesh_exd8k")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1928568405]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+
+[node name="Items" type="Node3D" parent="Camera3D" unique_id=425473277]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.5, 0)
+
+[node name="Pistol" parent="Camera3D/Items" unique_id=941614560 instance=ExtResource("5_ixbpm")]
+transform = Transform3D(-0.12759194, 0, -1.9265844e-08, 0, 0.12759192, 0, 1.9265848e-08, 0, -0.12759192, 0.4254837, 1.2013645, -0.60068226)
+
+[node name="OmniLight3D" type="OmniLight3D" parent="Camera3D/Items/Pistol" unique_id=1580032632]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.3841858e-07, 1.134223, 2.3944693)
+visible = false
+light_color = Color(1, 1, 0.8509804, 1)
+light_energy = 4.5
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="Camera3D/Items/Pistol" unique_id=1170376023]
+stream = ExtResource("3_idpv6")
+
+[node name="WeaponAnimationPlayer" type="AnimationPlayer" parent="Camera3D/Items" unique_id=1902993246]
+libraries/ = SubResource("AnimationLibrary_dirf7")
+
+[node name="MuzzleFlash" type="MeshInstance3D" parent="Camera3D/Items" unique_id=24190118]
+transform = Transform3D(0.12759194, 0, 0, 0, 0.12759192, 0, 0, 0, 0.12759192, 0.4254837, 1.3582041, -0.9241756)
+visible = false
+mesh = SubResource("QuadMesh_idpv6")
+surface_material_override/0 = SubResource("StandardMaterial3D_rpf03")
+
+[node name="Gas Mask" parent="Camera3D/Items" unique_id=422051611 instance=ExtResource("5_on558")]
+transform = Transform3D(0.16674113, 0, 0.17069902, 0, 0.23862262, 0, -0.17069902, 0, 0.16674113, 0, 1.273493, -0.45768946)
+
+[node name="GasMaskAnimationPlayer" type="AnimationPlayer" parent="Camera3D/Items" unique_id=1560984150]
+libraries/ = SubResource("AnimationLibrary_icpky")
+
+[node name="GasMaskAnimationTree" type="AnimationTree" parent="Camera3D/Items" unique_id=1037765689]
+tree_root = SubResource("AnimationNodeStateMachine_5mkjs")
+anim_player = NodePath("../GasMaskAnimationPlayer")
+
+[node name="CharacterMover" type="Node3D" parent="." unique_id=2043023382]
+
+[node name="HeadBobAnimationPlayer" type="AnimationPlayer" parent="." unique_id=1535352088]
+libraries/ = SubResource("AnimationLibrary_exd8k")
+autoplay = &"head_rest"
+
+[node name="Footstep" type="AudioStreamPlayer3D" parent="." unique_id=597565087]
+stream = SubResource("AudioStreamRandomizer_rpf03")
+
+[node name="GunCast" type="RayCast3D" parent="." unique_id=321728402]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+target_position = Vector3(0, 0, -100)
+collision_mask = 4
+collide_with_areas = true
+collide_with_bodies = false
+
+[node name="Hurtbox" type="Area3D" parent="." unique_id=1768389940]
+collision_layer = 2
+collision_mask = 16
+script = ExtResource("8_idpv6")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hurtbox" unique_id=1984805389]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_xxgcw")
+
+[node name="DamageVoice" type="AudioStreamPlayer3D" parent="." unique_id=1885731663]
+stream = SubResource("AudioStreamRandomizer_icpky")
+
+[node name="Control" type="Control" parent="." unique_id=690646896]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="ColorRect" type="ColorRect" parent="Control" unique_id=1920685725]
+layout_mode = 0
+offset_right = 1170.0
+offset_bottom = 652.0
+color = Color(0, 0, 0, 0)
+
+[node name="HealthBar" type="ProgressBar" parent="Control" unique_id=456862803]
+layout_mode = 0
+offset_left = 86.0
+offset_top = 561.0
+offset_right = 339.0
+offset_bottom = 588.0
+
+[node name="O2Bar" type="ProgressBar" parent="Control" unique_id=1328601922]
+layout_mode = 0
+offset_left = 86.0
+offset_top = 601.0
+offset_right = 339.0
+offset_bottom = 628.0
+
+[node name="Label" type="Label" parent="Control" unique_id=2049081797]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 561.0
+offset_right = 71.0
+offset_bottom = 584.0
+text = "Health:"
+
+[node name="Label2" type="Label" parent="Control" unique_id=375044617]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 600.0
+offset_right = 78.0
+offset_bottom = 623.0
+text = "Oxygen:"
